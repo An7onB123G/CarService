@@ -20,18 +20,12 @@ namespace CarService
 
         private void btn_login_Click(object sender, EventArgs e)
         {
-            string username = txt_username.Text;
-            string password = txt_password.Text;
-
             using (var dbcon = new CarServiceContext())
             {
-                var user = dbcon.Users.FirstOrDefault(u => u.Username == username && u.Password == password);
-
-                if (user != null)
+                if (dbcon.Users.Any(u => u.Username == txt_username.Text && u.Password == txt_password.Text))
                 {
-                    this.Hide();
-                    MainForm mainForm = new MainForm();
-                    mainForm.Show();
+                    Hide();
+                    new MainForm().Show();
                 }
                 else
                 {
@@ -45,7 +39,7 @@ namespace CarService
 
         }
 
-        private void txt_password_TextChanged(object sender, EventArgs e)
+        private void CheckLoginFields()
         {
             if (txt_username.Text.Length > 0 && txt_password.Text.Length > 0)
             {
@@ -57,16 +51,14 @@ namespace CarService
             }
         }
 
+        private void txt_password_TextChanged(object sender, EventArgs e)
+        {
+            CheckLoginFields();
+        }
+
         private void txt_username_TextChanged(object sender, EventArgs e)
         {
-            if (txt_username.Text.Length > 0 && txt_password.Text.Length > 0)
-            {
-                btn_login.Enabled = true;
-            }
-            else
-            {
-                btn_login.Enabled = false;
-            }
+            CheckLoginFields();
         }
     }
 }

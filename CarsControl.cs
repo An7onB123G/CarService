@@ -105,13 +105,7 @@ namespace CarService
 
         private void dataGridView1_SelectionChanged(object sender, DataGridViewCellEventArgs e)
         {
-            //if (dataGridView1.CurrentRow != null)
-            //{
-            //    txt_model.Text = dataGridView1.CurrentRow.Cells["Model"].Value.ToString();
-            //    txt_year.Text = dataGridView1.CurrentRow.Cells["Year"].Value.ToString();
-            //    txt_plate.Text = dataGridView1.CurrentRow.Cells["PlateNumber"].Value.ToString();
-            //    cmb_type.SelectedValue = dbcon.Cars.Find((int)dataGridView1.CurrentRow.Cells["CarId"].Value).CarTypeId;
-            //}
+
         }
 
         private void dataGridView1_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
